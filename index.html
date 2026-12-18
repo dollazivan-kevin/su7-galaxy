@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Xiaomi SU7 · 星河粒子互动展厅</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
+  <script type="module" crossorigin src="./assets/index-srhwAevH.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-DCeDnuV0.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-gQBXJsnr.css">
+</head>
+<body>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <canvas id="scene" aria-label="Xiaomi SU7 3D 星河粒子交互展厅" tabindex="0"></canvas>
+
+  <!-- Upper-Left Reference-Matched Luminous Script Title -->
+  <header class="hero-header">
+    <h1
+      id="greeting"
+      class="greeting"
+      contenteditable="false"
+      spellcheck="false"
+      title="点击直接编辑标题（Enter 确认）"
+      aria-label="主标题，点击可编辑"
+    >Xiaomi SU7 · Galaxy</h1>
+    <div id="theme-subtitle" class="theme-subtitle hidden">
+      <span class="subtitle-dot" aria-hidden="true"></span>
+      <span id="subtitle-text">哑光白 · 卡钳黄 · SU7 车影</span>
+    </div>
+  </header>
+
+  <!-- Top-Right Minimal Controls: ≡ 设置 + ♪ 音乐 (matching reference!) -->
+  <div class="top-right-controls">
+    <button id="btn-toolbar-show" class="top-settings-pill" type="button" title="展开 / 收起控制栏 (H)" aria-label="展开或收起设置栏">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span>设置</span>
+    </button>
+    <button
+      id="btn-sound"
+      class="glass-circle-btn pending"
+      type="button"
+      title="点击开启 / 静音星河氛围音乐 (M)"
+      aria-label="开启或静音背景音乐"
+      aria-pressed="true"
+    >
+      <svg class="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l11-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="17" cy="16" r="3"/>
+      </svg>
+      <svg class="icon-sound-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l11-2v13"/>
+        <circle cx="6" cy="18" r="3"/>
+        <circle cx="17" cy="16" r="3"/>
+        <path d="M3 3l18 18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Subtle Bottom-Right Watermark Signature -->
+  <div id="corner-signature" class="corner-signature" aria-hidden="true">✦ Xiaomi SU7 · Galaxy ✦</div>
+
+  <!-- Poetic Card (Revealed after Intro, click to edit or close) -->
+  <aside id="intro-poetry" class="intro-poetry hidden" aria-label="星河寄语卡">
+    <button id="btn-poetry-close" class="poetry-close" type="button" title="收起寄语卡" aria-label="收起寄语卡">×</button>
+    <div id="poetry-letter" class="poetry-letter" title="点击编辑寄语内容">
+      <div id="poetry-to" class="poetry-to"></div>
+      <div id="poetry-lines" class="poetry-lines"></div>
+      <div id="poetry-sign" class="poetry-sign"></div>
+    </div>
+  </aside>
+
+  <!-- Focused Photo Caption Bar -->
+  <div id="photo-caption" class="photo-caption hidden" role="status">
+    <span id="photo-caption-text"></span>
+    <span class="photo-caption-hint">点击空白处归位</span>
+  </div>
+
+  <!-- Ephemeral Status Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Hand Tracking Floating Reticle -->
+  <div id="hand-reticle" class="hand-reticle hidden" aria-hidden="true"></div>
+
+  <!-- Bottom Glassmorphic Control Bar (Collapsed by default for clean reference-matched first screen; click top-right ≡ 设置 to open!) -->
+  <nav id="toolbar" class="toolbar hidden" role="toolbar" aria-label="SU7 星河展厅控制栏">
+    <div class="toolbar-row toolbar-primary">
+      <div class="mode-segment car-model-segment" role="group" aria-label="车型切换">
+        <button class="car-model-btn active" data-car="su7" type="button" title="切换至 Xiaomi SU7 轿跑车模 (C)">
+          <span>SU7</span>
+        </button>
+        <button class="car-model-btn" data-car="ultra" type="button" title="切换至 2025 Xiaomi SU7 Ultra 赛道旗舰 (C)">
+          <span>Ultra</span>
+        </button>
+        <button class="car-model-btn" data-car="yu7" type="button" title="切换至 2025 Xiaomi YU7 SUV 车模 (C)">
+          <span>YU7</span>
+        </button>
+        <button class="car-model-btn" data-car="skynomad" type="button" title="切换至 小米澎程 SkyNomad 旗舰 SUV 车模 (C)">
+          <span>澎程</span>
+        </button>
+      </div>
+
+      <div class="mode-segment" role="group" aria-label="粒子形态切换">
+        <button class="mode-btn active" data-mode="su7" type="button" title="汇聚为真 3D 车影 (X)">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span id="mode-car-label">车影</span>
+        </button>
+        <button class="mode-btn" data-mode="nebula" type="button" title="散开为 3D 星云与实车照片画廊 (X)">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
+          <span>星云画廊</span>
+        </button>
+      </div>
+
+      <button id="btn-car-style" class="tool-btn car-style-btn" type="button" title="一键切换车模呈现：纯粒子 / 实体车模+粒子 (V)" aria-pressed="false">
+        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span id="car-style-label">纯粒子</span>
+      </button>
+
+      <button id="btn-fireworks" class="tool-btn accent-btn" type="button" title="燃放定制文字礼花秀">
+        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span>烟花秀</span>
+      </button>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <div id="theme-group" class="theme-group" role="group" aria-label="Xiaomi SU7 配色主题"></div>
+    </div>
+
+    <div class="divider desktop-only" aria-hidden="true"></div>
+
+    <div class="toolbar-row toolbar-secondary">
+      <button id="btn-rotate" class="tool-btn icon-btn" type="button" title="暂停 / 继续自动旋转 (Space)" aria-label="暂停或继续旋转">❚❚</button>
+      <button id="btn-replay" class="tool-btn icon-btn" type="button" title="重播粒子汇聚开场动画 (I)" aria-label="重播开场动画">✦</button>
+
+      <label class="quality-wrap" for="select-quality" title="切换粒子密度与渲染画质">
+        <span class="quality-label">画质</span>
+        <select id="select-quality" aria-label="渲染画质">
+          <option value="low">流畅</option>
+          <option value="medium" selected>标准</option>
+          <option value="high">精细</option>
+        </select>
+      </label>
+
+      <button id="btn-cam" class="tool-btn cam-btn" type="button" title="开启摄像头 AI 手势交互" aria-pressed="false">
+        <span class="cam-dot" aria-hidden="true"></span>
+        <span>手势</span>
+      </button>
+
+      <button id="btn-photos" class="tool-btn" type="button" title="管理 SU7 照片画廊 (G)">
+        <span>照片</span>
+        <span id="photo-badge" class="photo-badge">8</span>
+      </button>
+
+      <button id="btn-blessing" class="tool-btn" type="button" title="编辑标题、星河文案与定制烟花文字">文案</button>
+      <button id="btn-reset" class="tool-btn" type="button" title="重置视角 (R)">重置</button>
+      <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)">全屏</button>
+      <button id="btn-music-next" class="tool-btn" type="button" title="切换下一首星河电子乐 (N)">切歌</button>
+      <button id="btn-toolbar-hide" class="tool-btn" type="button" title="收起控制栏 (H)">收起</button>
+    </div>
+  </nav>
+
+  <!-- Collapsible Bottom-Right AI Hand Gesture HUD -->
+  <aside id="cam-hud" class="cam-hud hidden" aria-live="polite">
+    <div class="cam-hud-header">
+      <span class="cam-hud-title">AI 手势交互 · MediaPipe</span>
+      <div class="cam-hud-actions">
+        <button id="btn-cam-collapse" class="cam-mini-btn" type="button" title="折叠或展开画面">折叠</button>
+        <button id="btn-cam-close" class="cam-mini-btn" type="button" title="关闭手势识别" aria-label="关闭摄像头">×</button>
+      </div>
+    </div>
+    <div id="cam-hud-body" class="cam-hud-body">
+      <div class="cam-preview-wrap">
+        <video id="webcam-video" playsinline muted></video>
+        <canvas id="webcam-canvas" width="224" height="168"></canvas>
+      </div>
+      <div id="gesture-badge" class="gesture-badge">准备中…</div>
+      <div id="cam-progress" class="cam-progress hidden">
+        <div id="cam-progress-bar" class="cam-progress-bar"></div>
+      </div>
+      <div id="cam-error" class="cam-error hidden"></div>
+      <div class="gesture-legend">
+        <span>✊/✌️ SU7 车影</span>
+        <span>🖐 星云画廊</span>
+        <span>🤏 抓照 / 涟漪</span>
+        <span>👋 旋转 / 缩放</span>
+        <span>🎆 3→2→1 烟花</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Photo Manager Modal -->
+  <div id="modal-photos" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-photos-title">
+    <div class="modal-card modal-photos-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-photos-title" class="modal-title">SU7 星云实车图库</h2>
+          <p class="modal-desc">切换至「星云画廊」可点击或捏合放大浏览，已预载 8 张哑光白实车视角</p>
+        </div>
+        <button class="modal-close" data-close-modal="modal-photos" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <div class="modal-actions-bar">
+        <label class="modal-btn modal-btn-primary upload-label">
+          <input id="input-photo-upload" type="file" accept="image/*" multiple hidden />
+          <span>＋ 上传新照片</span>
+        </label>
+        <button id="btn-photos-restore" class="modal-btn" type="button">恢复默认 SU7 实车图</button>
+        <button id="btn-photos-clear" class="modal-btn modal-btn-danger" type="button">一键清空</button>
+      </div>
+
+      <div id="photo-grid" class="photo-grid"></div>
+      <div id="photo-empty" class="photo-empty hidden">当前暂无照片，点击上方「上传新照片」或「恢复默认 SU7 实车图」。</div>
+    </div>
+  </div>
+
+  <!-- Copy & Fireworks Text Editor Modal -->
+  <div id="modal-blessing" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-blessing-title">
+    <div class="modal-card modal-blessing-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-blessing-title" class="modal-title">定制星河文案 & 文字烟花</h2>
+          <p class="modal-desc">内容自动保存在本地浏览器，随时可重播开场或燃放专属夜空文字礼花</p>
+        </div>
+        <button class="modal-close" data-close-modal="modal-blessing" type="button" aria-label="关闭弹窗">×</button>
+      </div>
+
+      <form id="form-blessing" class="blessing-form">
+        <div class="form-row">
+          <label for="field-title">顶部主标题</label>
+          <input id="field-title" type="text" maxlength="40" placeholder="Xiaomi SU7 · Galaxy" />
+        </div>
+        <div class="form-row">
+          <label for="field-to">寄语抬头</label>
+          <input id="field-to" type="text" maxlength="32" placeholder="致星河同行者" />
+        </div>
+        <div class="form-row">
+          <label for="field-body">多行正文</label>
+          <textarea id="field-body" rows="4" maxlength="240" placeholder="写下你想留在星河展厅里的文字…"></textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="field-signature">署名落款</label>
+            <input id="field-signature" type="text" maxlength="32" placeholder="— Kevin · Xiaomi SU7" />
+          </div>
+          <div class="form-row">
+            <label for="field-fireworks">定制 3D 烟花文字</label>
+            <input id="field-fireworks" type="text" maxlength="20" placeholder="XIAOMI SU7" />
+          </div>
+        </div>
+
+        <div class="modal-footer-actions">
+          <button id="btn-blessing-reset" class="modal-btn" type="button">恢复默认</button>
+          <div class="modal-footer-right">
+            <button id="btn-blessing-fireworks" class="modal-btn" type="button">保存并放烟花</button>
+            <button id="btn-blessing-save" class="modal-btn modal-btn-primary" type="submit">保存并重播开场</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
