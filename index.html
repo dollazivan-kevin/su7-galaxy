@@ -3,35 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="theme-color" content="#05070d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Xiaomi SU7 · 星河粒子互动展厅</title>
+  <title>2026 小米汽车年度用车总结</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-Ct957Vqe.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-BiumIDCR.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BhjxrDDQ.css">
+  <script type="module" crossorigin src="./assets/index-CDo8XSU8.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-vYn_8gFr.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-C4G1FTk3.css">
 </head>
-<body>
+<body data-view="setup">
   <div class="bg-atmosphere" aria-hidden="true"></div>
-  <canvas id="scene" aria-label="Xiaomi SU7 3D 星河粒子交互展厅" tabindex="0"></canvas>
+  <div id="clock-face" aria-hidden="true">
+    <div id="clock-date"></div>
+    <time id="clock-time"></time>
+  </div>
+  <div id="clock-actions">
+    <button id="exit-clock" type="button">退出屏保</button>
+    <button id="clock-settings" type="button">设置</button>
+  </div>
+  <canvas id="scene" aria-label="小米汽车 3D 交互展厅" tabindex="0"></canvas>
 
-  <!-- Upper-Left Reference-Matched Luminous Script Title -->
-  <header class="hero-header">
-    <h1
-      id="greeting"
-      class="greeting"
-      contenteditable="false"
-      spellcheck="false"
-      title="点击直接编辑标题（Enter 确认）"
-      aria-label="主标题，点击可编辑"
-    >Xiaomi SU7 · Galaxy</h1>
-    <div id="theme-subtitle" class="theme-subtitle hidden">
-      <span class="subtitle-dot" aria-hidden="true"></span>
-      <span id="subtitle-text">哑光白 · 卡钳黄 · SU7 车影</span>
-    </div>
+  <header id="brand">
+    <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11.5" fill="#ff6900"/><path d="M7 11.1h10q5.8 0 5.8 5.8v8h-3.6v-7.5q0-3-3-3h-5.6v10.5H7zM13 17h3.6v7.9H13zM25.4 11.1H29v13.8h-3.6z" fill="white"/></svg>
+    <span>小米汽车</span><i></i><small>车友自制</small>
   </header>
-
+  <section id="garage-head">
+    <h1 id="greeting" class="greeting" contenteditable="false" spellcheck="false" title="点击编辑标题">Xiaomi SU7</h1>
+    <button id="garage-recap" class="outline" type="button">年度总结 <span>↗</span></button>
+  </section>
+  <main id="year">
+    <section id="setup" aria-label="创建年度用车总结">
+      <h1 id="year-title" aria-label="2026 小米汽车年度用车总结"><b>2026</b><span>年度用车总结</span></h1>
+      <div class="car-caption"><strong id="model-caption"></strong><i></i><span id="color-caption"></span></div>
+      <div class="hint"><svg width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 12.8C5.4 12.4 1 10.5 1 8c0-2.7 5.7-5 13-5s13 2.3 13 5c0 2.1-3.4 4-8 4.7M8.8 9.6l3.5 3.2L8 15.5"/></svg>拖动旋转 <span>·</span> 双击重播</div>
+      <form id="profile" class="glass-sheet" novalidate autocomplete="off">
+        <div class="step-head">
+          <h2 id="step-heading">选择你的座驾</h2>
+          <div class="step-count"><b id="step-number">01</b><i>/</i>03</div>
+        </div>
+        <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <section class="step" data-step="1">
+          <div class="section-title">车型</div>
+          <div class="options model-list" id="model-list" role="group" aria-label="车型"></div>
+          <div class="section-title">车漆<span id="paint-name"></span></div>
+          <div id="paints" role="group" aria-label="车漆颜色"></div>
+          <div class="section-title">身份</div>
+          <div class="options identity" role="group" aria-label="身份">
+            <button type="button" data-dream="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m11.5 11.5 9 9m-3-3 3-3M15 15l2-2"/></svg>已提车车主</button>
+            <button type="button" data-dream="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.95 6.25L22 9.2l-5.1 5 .96 7L12 18l-6 3.2 1.1-7L2 9.2l7-.95z"/></svg>准车主 · 梦中情车</button>
+          </div>
+        </section>
+        <section class="step" data-step="2" hidden>
+          <div class="fields">
+            <label>昵称<input name="name" placeholder="你的昵称" maxlength="12" required /></label>
+            <label>城市<input name="city" placeholder="所在城市" maxlength="12" required /></label>
+            <label><span id="date-label">提车日期</span><input name="date" type="date" min="2000-01-01" required /></label>
+            <label>所属车友会<input name="club" maxlength="18" placeholder="选填" /></label>
+            <label class="wide">虚拟纪念牌 <em>选填，勿填真实车牌</em><input name="plate" maxlength="14" placeholder="例如 2026 · KEVIN" /></label>
+          </div>
+          <div class="mileage-row"><label id="km-label" for="km">2026 总里程</label><div><input id="km" name="km" required inputmode="numeric" type="number" min="0" max="300000" /> km</div></div>
+          <input id="mileage" type="range" min="0" max="60000" step="10" aria-label="调整里程" />
+          <div class="stats-preview"><span>绕地球 <b id="earth"></b> 圈</span><span>318 <b id="trips"></b> 趟</span><span>预计省 <b id="saved"></b></span></div>
+          <div class="estimate">川藏南线按 2,142 km/趟，油电成本按 0.60 与 0.09 元/km 估算</div>
+        </section>
+        <section class="step" data-step="3" hidden>
+          <div class="section-title">2026 用车名场面<span id="tag-count">最多选 3 个</span></div>
+          <div id="tags" role="group" aria-label="名场面"></div>
+          <label class="far-label"><span id="far-label">最远去过的城市</span><input name="far" maxlength="12" placeholder="选填" /></label>
+          <label class="wish-label"><span>2027 一句话心愿<button id="random-wish" type="button">⤨　随机抽一句</button></span><input name="wish" maxlength="38" placeholder="想和这辆车一起去哪里？" /></label>
+          <div class="estimate">资料保存在本机。分享链接和二维码含所填资料，请勿填写隐私信息。</div>
+        </section>
+        <div class="form-actions">
+          <button type="button" title="上一步" id="form-prev" class="outline" hidden>上一步</button>
+          <button type="submit" id="form-next" class="primary"><span>下一步</span><svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </div>
+        <button id="skip" type="button">先随便逛逛</button>
+      </form>
+    </section>
+    <section id="story" aria-label="年度回放">
+      <nav id="chapters" aria-label="选择回放章节"></nav>
+      <div id="story-title" aria-live="polite"></div>
+      <div id="story-foot">
+        <div id="story-detail"></div>
+        <div class="story-actions">
+          <button id="prev" class="outline"></button>
+          <button id="next" class="primary"></button>
+        </div>
+        <div id="story-links">
+          <button id="edit">重新编辑</button>
+          <button id="play-again">重看回放</button>
+          <button id="to-garage">自由车库</button>
+          <button id="share" hidden>复制分享链接</button>
+        </div>
+      </div>
+    </section>
+    <span class="legal">车友自制互动 · 非小米汽车官方活动</span>
+  </main>
+  <div id="vehicle-loading" role="status"><i></i>正在准备车辆</div>
+  <div id="poster-sheet" hidden role="dialog" aria-modal="true" aria-label="我的年度海报">
+    <div class="poster-pane">
+      <img id="poster-img" alt="我的 2026 年度用车总结海报" />
+      <button id="poster-close" aria-label="关闭海报">×</button>
+      <div class="poster-buttons"><a id="save-png" class="primary" download="Xiaomi-2026.png">下载 PNG</a><button id="copy-url" class="outline">复制分享链接</button></div>
+      <p>手机可长按图片保存，扫码可查看你的完整总结</p>
+      <input id="manual-copy" readonly hidden aria-label="长按复制分享链接" />
+    </div>
+  </div>
   <!-- Top-Right Minimal Controls: ≡ 设置 + ♪ 音乐 (matching reference!) -->
   <div class="top-right-controls">
     <button id="btn-toolbar-show" class="top-settings-pill" type="button" title="展开 / 收起控制栏 (H)" aria-label="展开或收起设置栏">
@@ -62,9 +141,6 @@
     </button>
   </div>
 
-  <!-- Subtle Bottom-Right Watermark Signature -->
-  <div id="corner-signature" class="corner-signature" aria-hidden="true">✦ Xiaomi SU7 · Galaxy ✦</div>
-
   <!-- Poetic Card (Revealed after Intro, click to edit or close) -->
   <aside id="intro-poetry" class="intro-poetry hidden" aria-label="星河寄语卡">
     <button id="btn-poetry-close" class="poetry-close" type="button" title="收起寄语卡" aria-label="收起寄语卡">×</button>
@@ -74,12 +150,6 @@
       <div id="poetry-sign" class="poetry-sign"></div>
     </div>
   </aside>
-
-  <!-- Focused Photo Caption Bar -->
-  <div id="photo-caption" class="photo-caption hidden" role="status">
-    <span id="photo-caption-text"></span>
-    <span class="photo-caption-hint">点击空白处归位</span>
-  </div>
 
   <!-- Ephemeral Status Toast -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
@@ -114,17 +184,9 @@
           </button>
         </div>
 
-        <div class="mode-segment" role="group" aria-label="粒子形态切换">
-          <button class="mode-btn active" data-mode="su7" type="button" title="汇聚为真 3D 车影 (X)">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span id="mode-car-label">车影</span>
-          </button>
-          <button class="mode-btn" data-mode="nebula" type="button" title="散开为 3D 星云与实车照片画廊 (X)">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
-            <span>星云画廊</span>
-          </button>
-        </div>
-
+        <button id="btn-year" class="tool-btn">年度总结</button>
+        <button id="btn-garage" class="tool-btn">自由车库</button>
+        <button id="btn-screen" class="tool-btn" title="屏保模式 (S)">屏保模式</button>
         <button id="btn-car-style" class="tool-btn car-style-btn" type="button" title="一键切换车模呈现：纯粒子 / 实体车模+粒子 (V)" aria-pressed="false">
           <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
           <span id="car-style-label">纯粒子</span>
@@ -156,11 +218,6 @@
           <span>手势</span>
         </button>
 
-        <button id="btn-photos" class="tool-btn" type="button" title="管理照片画廊 (G)">
-          <span>照片</span>
-          <span id="photo-badge" class="photo-badge">8</span>
-        </button>
-
         <button id="btn-blessing" class="tool-btn" type="button" title="编辑标题、星河文案与定制烟花文字">文案</button>
         <button id="btn-reset" class="tool-btn" type="button" title="重置视角 (R)">重置</button>
         <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)">全屏</button>
@@ -190,39 +247,14 @@
       </div>
       <div id="cam-error" class="cam-error hidden"></div>
       <div class="gesture-legend">
-        <span>✊/✌️ SU7 车影</span>
-        <span>🖐 星云画廊</span>
-        <span>🤏 抓照 / 涟漪</span>
+        <span>✊/✌️ 实体车模</span>
+        <span>🖐 纯粒子</span>
+        <span>🤏 车身互动</span>
         <span>👋 旋转 / 缩放</span>
         <span>🎆 3→2→1 烟花</span>
       </div>
     </div>
   </aside>
-
-  <!-- Photo Manager Modal -->
-  <div id="modal-photos" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-photos-title">
-    <div class="modal-card modal-photos-card">
-      <div class="modal-header">
-        <div>
-          <h2 id="modal-photos-title" class="modal-title">SU7 星云实车图库</h2>
-          <p class="modal-desc">切换至「星云画廊」可点击或捏合放大浏览，已预载 8 张哑光白实车视角</p>
-        </div>
-        <button class="modal-close" data-close-modal="modal-photos" type="button" aria-label="关闭弹窗">×</button>
-      </div>
-
-      <div class="modal-actions-bar">
-        <label class="modal-btn modal-btn-primary upload-label">
-          <input id="input-photo-upload" type="file" accept="image/*" multiple hidden />
-          <span>＋ 上传新照片</span>
-        </label>
-        <button id="btn-photos-restore" class="modal-btn" type="button">恢复默认 SU7 实车图</button>
-        <button id="btn-photos-clear" class="modal-btn modal-btn-danger" type="button">一键清空</button>
-      </div>
-
-      <div id="photo-grid" class="photo-grid"></div>
-      <div id="photo-empty" class="photo-empty hidden">当前暂无照片，点击上方「上传新照片」或「恢复默认 SU7 实车图」。</div>
-    </div>
-  </div>
 
   <!-- Copy & Fireworks Text Editor Modal -->
   <div id="modal-blessing" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-blessing-title">
