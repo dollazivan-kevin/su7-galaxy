@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Xiaomi SU7 · 星河粒子互动展厅</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-DADZjEvD.js"></script>
+  <script type="module" crossorigin src="./assets/index-DR2Hva1z.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-N7yJcwbd.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-gQBXJsnr.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BhjxrDDQ.css">
 </head>
 <body>
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -88,79 +88,82 @@
   <div id="hand-reticle" class="hand-reticle hidden" aria-hidden="true"></div>
 
   <!-- Bottom Glassmorphic Control Bar (Collapsed by default for clean reference-matched first screen; click top-right ≡ 设置 to open!) -->
-  <nav id="toolbar" class="toolbar hidden" role="toolbar" aria-label="SU7 星河展厅控制栏">
-    <div class="toolbar-row toolbar-primary">
-      <div class="mode-segment car-model-segment" role="group" aria-label="车型切换">
-        <button class="car-model-btn active" data-car="su7" type="button" title="切换至 Xiaomi SU7 轿跑车模 (C)">
-          <span>SU7</span>
-        </button>
-        <button class="car-model-btn" data-car="ultra" type="button" title="切换至 2025 Xiaomi SU7 Ultra 赛道旗舰 (C)">
-          <span>Ultra</span>
-        </button>
-        <button class="car-model-btn" data-car="yu7" type="button" title="切换至 2025 Xiaomi YU7 SUV 车模 (C)">
-          <span>YU7</span>
-        </button>
-        <button class="car-model-btn" data-car="skynomad" type="button" title="切换至 小米澎程 SkyNomad 旗舰 SUV 车模 (C)">
-          <span>澎程</span>
-        </button>
-      </div>
-
-      <div class="mode-segment" role="group" aria-label="粒子形态切换">
-        <button class="mode-btn active" data-mode="su7" type="button" title="汇聚为真 3D 车影 (X)">
-          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          <span id="mode-car-label">车影</span>
-        </button>
-        <button class="mode-btn" data-mode="nebula" type="button" title="散开为 3D 星云与实车照片画廊 (X)">
-          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
-          <span>星云画廊</span>
-        </button>
-      </div>
-
-      <button id="btn-car-style" class="tool-btn car-style-btn" type="button" title="一键切换车模呈现：纯粒子 / 实体车模+粒子 (V)" aria-pressed="false">
-        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        <span id="car-style-label">纯粒子</span>
-      </button>
-
-      <button id="btn-fireworks" class="tool-btn accent-btn" type="button" title="燃放定制文字礼花秀">
-        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-        <span>烟花秀</span>
-      </button>
-
-      <div class="divider" aria-hidden="true"></div>
-
-      <div id="theme-group" class="theme-group" role="group" aria-label="Xiaomi SU7 配色主题"></div>
+  <nav id="toolbar" class="toolbar hidden" role="toolbar" aria-label="小米汽车星河展厅控制栏">
+    <div class="toolbar-row toolbar-colors">
+      <span id="paint-active-label" class="paint-active-label">SU7 · 哑光白 · 卡钳黄</span>
+      <div id="theme-group" class="theme-group" role="group" aria-label="车型专属原厂配色"></div>
     </div>
 
-    <div class="divider desktop-only" aria-hidden="true"></div>
+    <div class="toolbar-controls-wrap">
+      <div class="toolbar-row toolbar-primary">
+        <div class="mode-segment car-model-segment" role="group" aria-label="车型切换">
+          <button class="car-model-btn active" data-car="su7" type="button" title="切换至 Xiaomi SU7 轿跑车模 (C)">
+            <span>SU7</span>
+          </button>
+          <button class="car-model-btn" data-car="ultra" type="button" title="切换至 2025 Xiaomi SU7 Ultra 赛道旗舰 (C)">
+            <span>Ultra</span>
+          </button>
+          <button class="car-model-btn" data-car="yu7" type="button" title="切换至 2025 Xiaomi YU7 SUV 车模 (C)">
+            <span>YU7</span>
+          </button>
+          <button class="car-model-btn" data-car="skynomad" type="button" title="切换至 小米澎程 SkyNomad 旗舰 SUV 车模 (C)">
+            <span>澎程</span>
+          </button>
+        </div>
 
-    <div class="toolbar-row toolbar-secondary">
-      <button id="btn-rotate" class="tool-btn icon-btn" type="button" title="暂停 / 继续自动旋转 (Space)" aria-label="暂停或继续旋转">❚❚</button>
-      <button id="btn-replay" class="tool-btn icon-btn" type="button" title="重播粒子汇聚开场动画 (I)" aria-label="重播开场动画">✦</button>
+        <div class="mode-segment" role="group" aria-label="粒子形态切换">
+          <button class="mode-btn active" data-mode="su7" type="button" title="汇聚为真 3D 车影 (X)">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="mode-car-label">车影</span>
+          </button>
+          <button class="mode-btn" data-mode="nebula" type="button" title="散开为 3D 星云与实车照片画廊 (X)">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
+            <span>星云画廊</span>
+          </button>
+        </div>
 
-      <label class="quality-wrap" for="select-quality" title="切换粒子密度与渲染画质">
-        <span class="quality-label">画质</span>
-        <select id="select-quality" aria-label="渲染画质">
-          <option value="low">流畅</option>
-          <option value="medium" selected>标准</option>
-          <option value="high">精细</option>
-        </select>
-      </label>
+        <button id="btn-car-style" class="tool-btn car-style-btn" type="button" title="一键切换车模呈现：纯粒子 / 实体车模+粒子 (V)" aria-pressed="false">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span id="car-style-label">纯粒子</span>
+        </button>
 
-      <button id="btn-cam" class="tool-btn cam-btn" type="button" title="开启摄像头 AI 手势交互" aria-pressed="false">
-        <span class="cam-dot" aria-hidden="true"></span>
-        <span>手势</span>
-      </button>
+        <button id="btn-fireworks" class="tool-btn accent-btn" type="button" title="燃放定制文字礼花秀">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span>烟花秀</span>
+        </button>
+      </div>
 
-      <button id="btn-photos" class="tool-btn" type="button" title="管理 SU7 照片画廊 (G)">
-        <span>照片</span>
-        <span id="photo-badge" class="photo-badge">8</span>
-      </button>
+      <div class="divider desktop-only" aria-hidden="true"></div>
 
-      <button id="btn-blessing" class="tool-btn" type="button" title="编辑标题、星河文案与定制烟花文字">文案</button>
-      <button id="btn-reset" class="tool-btn" type="button" title="重置视角 (R)">重置</button>
-      <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)">全屏</button>
-      <button id="btn-music-next" class="tool-btn" type="button" title="切换下一首星河电子乐 (N)">切歌</button>
-      <button id="btn-toolbar-hide" class="tool-btn" type="button" title="收起控制栏 (H)">收起</button>
+      <div class="toolbar-row toolbar-secondary">
+        <button id="btn-rotate" class="tool-btn icon-btn" type="button" title="暂停 / 继续自动旋转 (Space)" aria-label="暂停或继续旋转">❚❚</button>
+        <button id="btn-replay" class="tool-btn icon-btn" type="button" title="重播粒子汇聚开场动画 (I)" aria-label="重播开场动画">✦</button>
+
+        <label class="quality-wrap" for="select-quality" title="切换粒子密度与渲染画质">
+          <span class="quality-label">画质</span>
+          <select id="select-quality" aria-label="渲染画质">
+            <option value="low">流畅</option>
+            <option value="medium" selected>标准</option>
+            <option value="high">精细</option>
+          </select>
+        </label>
+
+        <button id="btn-cam" class="tool-btn cam-btn" type="button" title="开启摄像头 AI 手势交互" aria-pressed="false">
+          <span class="cam-dot" aria-hidden="true"></span>
+          <span>手势</span>
+        </button>
+
+        <button id="btn-photos" class="tool-btn" type="button" title="管理照片画廊 (G)">
+          <span>照片</span>
+          <span id="photo-badge" class="photo-badge">8</span>
+        </button>
+
+        <button id="btn-blessing" class="tool-btn" type="button" title="编辑标题、星河文案与定制烟花文字">文案</button>
+        <button id="btn-reset" class="tool-btn" type="button" title="重置视角 (R)">重置</button>
+        <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)">全屏</button>
+        <button id="btn-music-next" class="tool-btn" type="button" title="切换下一首星河电子乐 (N)">切歌</button>
+        <button id="btn-toolbar-hide" class="tool-btn" type="button" title="收起控制栏 (H)">收起</button>
+      </div>
     </div>
   </nav>
 
