@@ -9,18 +9,35 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2026 小米汽车年度用车总结</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-HE8X1ZaG.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-DgFH47JR.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DXCJ9jaU.css">
+  <script type="module" crossorigin src="./assets/index-DwCRfowZ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-D-uGqo1z.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CZqBdoBK.css">
 </head>
 <body data-view="setup">
   <div class="bg-atmosphere" aria-hidden="true"></div>
-  <div id="clock-face" aria-hidden="true">
-    <div id="clock-date"></div>
-    <time id="clock-time"></time>
+  <div id="clock-cut" aria-hidden="true"></div>
+  <div id="clock-face" data-shot="0" aria-hidden="true">
+    <div class="clock-editorial">
+      <div class="clock-time-row">
+        <time id="clock-time"></time>
+        <span id="clock-sec"></span>
+      </div>
+      <div class="clock-meta-row">
+        <div id="clock-date"></div>
+        <div class="clock-progress" aria-hidden="true"><i id="clock-sec-bar"></i></div>
+      </div>
+    </div>
+    <div id="clock-telemetry">
+      <span id="clock-model">XIAOMI SU7</span>
+      <i></i>
+      <span id="clock-shot-label">01 / 04 · 午夜疾驰</span>
+      <i></i>
+      <span id="clock-speed">120 KM/H</span>
+    </div>
   </div>
   <div id="clock-actions">
     <button id="exit-clock" type="button">退出屏保</button>
+    <button id="clock-next-shot" type="button">切换机位</button>
     <button id="clock-settings" type="button">设置</button>
   </div>
   <canvas id="scene" aria-label="小米汽车 3D 交互展厅" tabindex="0"></canvas>
