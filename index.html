@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2026 小米汽车年度用车总结</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-DYGoRfUm.js"></script>
+  <script type="module" crossorigin src="./assets/index-Y4ggCNA9.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-D-uGqo1z.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-C--Vw-On.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CvjU-9_M.css">
 </head>
 <body data-view="setup">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -46,11 +46,10 @@
 
   <header id="brand">
     <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11.5" fill="#ff6900"/><path d="M7 11.1h10q5.8 0 5.8 5.8v8h-3.6v-7.5q0-3-3-3h-5.6v10.5H7zM13 17h3.6v7.9H13zM25.4 11.1H29v13.8h-3.6z" fill="white"/></svg>
-    <span>小米汽车</span><i></i><small>车友自制</small>
+    <span>小米汽车</span>
   </header>
   <section id="garage-head">
     <h1 id="greeting" class="greeting" contenteditable="false" spellcheck="false" title="点击编辑标题">Xiaomi SU7</h1>
-    <button id="garage-recap" class="outline" type="button">年度总结 <span>↗</span></button>
   </section>
   <main id="year">
     <section id="setup" aria-label="创建年度用车总结">
@@ -118,7 +117,6 @@
         </div>
       </div>
     </section>
-    <span class="legal">车友自制互动 · 非小米汽车官方活动</span>
   </main>
   <div id="vehicle-loading" role="status"><i></i>正在准备车辆</div>
   <div id="poster-sheet" hidden role="dialog" aria-modal="true" aria-label="我的年度海报">
@@ -130,9 +128,15 @@
       <input id="manual-copy" readonly hidden aria-label="长按复制分享链接" />
     </div>
   </div>
-  <!-- Top-Right Minimal Controls: ≡ 设置 + ♪ 音乐 (matching reference!) -->
+  <!-- Top-Right Minimal Controls: 年度总结 (Garage) + ≡ 设置 + ♪ 音乐 -->
   <div class="top-right-controls">
-    <button id="btn-toolbar-show" class="top-settings-pill" type="button" title="展开 / 收起控制栏 (H)" aria-label="展开或收起设置栏">
+    <button id="garage-recap" class="top-recap-pill" type="button" title="查看我的 2026 年度用车总结">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l2.1 5.3L19.5 10.5l-5.4 2.1L12 18l-2.1-5.4L4.5 10.5l5.4-2.2L12 3z"/>
+      </svg>
+      <span>年度总结</span>
+    </button>
+    <button id="btn-toolbar-show" class="top-settings-pill" type="button" title="展开 / 收起设置面板 (H)" aria-label="展开或收起设置栏">
       <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
@@ -176,74 +180,109 @@
   <!-- Hand Tracking Floating Reticle -->
   <div id="hand-reticle" class="hand-reticle hidden" aria-hidden="true"></div>
 
-  <!-- Bottom Glassmorphic Control Bar (Collapsed by default for clean reference-matched first screen; click top-right ≡ 设置 to open!) -->
-  <nav id="toolbar" class="toolbar hidden" role="toolbar" aria-label="小米汽车星河展厅控制栏">
-    <div class="toolbar-row toolbar-colors">
-      <span id="paint-active-label" class="paint-active-label">SU7 · 哑光白 · 卡钳黄</span>
-      <div id="theme-group" class="theme-group" role="group" aria-label="车型专属原厂配色"></div>
+  <!-- Redesigned Floating Automotive Studio Dock (Garage) / Quick-Settings Popover (Setup & Story) -->
+  <nav id="toolbar" class="toolbar studio-dock hidden" data-tab="vehicle" role="toolbar" aria-label="小米汽车展厅控制台">
+    <div class="dock-head">
+      <div class="dock-tabs garage-only" role="tablist" aria-label="展厅控制台分区">
+        <button class="dock-tab active" type="button" role="tab" data-dock-tab="vehicle" aria-selected="true">座驾</button>
+        <button class="dock-tab" type="button" role="tab" data-dock-tab="stage" aria-selected="false">展厅</button>
+        <button class="dock-tab" type="button" role="tab" data-dock-tab="prefs" aria-selected="false">偏好</button>
+      </div>
+      <span class="dock-title non-garage-only">快捷设置</span>
+      <div class="dock-head-right">
+        <span id="paint-active-label" class="paint-active-label garage-only">SU7 · 哑光白 · 卡钳黄</span>
+        <button id="btn-toolbar-hide" class="dock-close-btn" type="button" title="收起控制面板 (H)" aria-label="收起控制面板">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="toolbar-controls-wrap">
-      <div class="toolbar-row toolbar-primary">
-        <div class="mode-segment car-model-segment" role="group" aria-label="车型切换">
-          <button class="car-model-btn active" data-car="su7" type="button" title="切换至 Xiaomi SU7 轿跑车模 (C)">
-            <span>SU7</span>
-          </button>
-          <button class="car-model-btn" data-car="ultra" type="button" title="切换至 2025 Xiaomi SU7 Ultra 赛道旗舰 (C)">
-            <span>Ultra</span>
-          </button>
-          <button class="car-model-btn" data-car="yu7" type="button" title="切换至 2025 Xiaomi YU7 SUV 车模 (C)">
-            <span>YU7</span>
-          </button>
-          <button class="car-model-btn" data-car="skynomad" type="button" title="切换至 小米澎程 SkyNomad 旗舰 SUV 车模 (C)">
-            <span>澎程</span>
-          </button>
-          <button class="car-model-btn" data-car="visiongt" type="button" title="切换至 Xiaomi Vision GT 概念超跑 (C)">
-            <span>Vision GT</span>
-          </button>
+    <!-- Tab 1 (Garage Only): 座驾 · 车型与原厂车漆 -->
+    <section class="dock-pane dock-pane-vehicle garage-only" data-pane="vehicle">
+      <div class="mode-segment car-model-segment" role="group" aria-label="车型切换">
+        <button class="car-model-btn active" data-car="su7" type="button" title="切换至 Xiaomi SU7 轿跑车模 (C)"><span>SU7</span></button>
+        <button class="car-model-btn" data-car="ultra" type="button" title="切换至 Xiaomi SU7 Ultra 赛道旗舰 (C)"><span>Ultra</span></button>
+        <button class="car-model-btn" data-car="yu7" type="button" title="切换至 Xiaomi YU7 SUV 车模 (C)"><span>YU7</span></button>
+        <button class="car-model-btn" data-car="skynomad" type="button" title="切换至 小米澎程 SkyNomad (C)"><span>澎程</span></button>
+        <button class="car-model-btn" data-car="visiongt" type="button" title="切换至 Xiaomi Vision GT 概念超跑 (C)"><span>Vision GT</span></button>
+      </div>
+      <div class="dock-paint-row">
+        <div id="theme-group" class="theme-group" role="group" aria-label="车型专属原厂配色"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2 (Garage) / Primary Cards (Setup & Story Popover): 展厅体验 -->
+    <section class="dock-pane dock-pane-stage" data-pane="stage">
+      <div class="dock-cards">
+        <button id="btn-garage" class="dock-card non-garage-only" type="button">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14l2-5.2A2 2 0 0 1 6.9 7.5h10.2a2 2 0 0 1 1.9 1.3L21 14"/><rect x="3" y="14" width="18" height="4.8" rx="1.8"/><circle cx="7.5" cy="19" r="1.4"/><circle cx="16.5" cy="19" r="1.4"/></svg>
+          <span class="dock-card-text"><b>自由车库</b><small>换车与调漆</small></span>
+        </button>
+
+        <button id="btn-car-style" class="dock-card car-style-btn garage-only" type="button" title="一键切换车模呈现：纯粒子 / 实体车模 (V)" aria-pressed="true">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span class="dock-card-text"><b id="car-style-label">实体车模</b><small id="car-style-sub">点击切纯粒子</small></span>
+        </button>
+
+        <button id="btn-screen" class="dock-card" type="button" title="沉浸屏保模式 (S)">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.4"/><path d="M8 20h8M12 16v4"/></svg>
+          <span class="dock-card-text"><b>沉浸屏保</b><small>光门 · 疾驰 · 星河</small></span>
+        </button>
+
+        <button id="btn-fireworks" class="dock-card accent-card" type="button" title="燃放定制文字礼花秀">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span class="dock-card-text"><b>烟花秀</b><small>定制夜空礼花</small></span>
+        </button>
+
+        <button id="btn-replay" class="dock-card" type="button" title="重播粒子汇聚开场动画 (I)" aria-label="重播开场动画">
+          <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="dock-card-text"><b>重播入场</b><small>疾驰聚车开场</small></span>
+        </button>
+      </div>
+
+      <div class="dock-micro-row garage-only">
+        <button id="btn-rotate" class="dock-chip" type="button" title="暂停 / 继续自动旋转 (Space)" aria-label="暂停或继续旋转">
+          <span id="rotate-icon" class="chip-icon">❚❚</span><span id="rotate-label">自动环绕</span>
+        </button>
+        <button id="btn-reset" class="dock-chip" type="button" title="重置视角 (R)">
+          <span class="chip-icon">↺</span><span>重置视角</span>
+        </button>
+        <button id="btn-blessing" class="dock-chip" type="button" title="编辑标题、星河文案与定制烟花文字">
+          <span class="chip-icon">✎</span><span>定制文案</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Tab 3 (Garage) / System Prefs (Setup & Story Popover): 渲染画质与偏好 -->
+    <section class="dock-pane dock-pane-prefs" data-pane="prefs">
+      <div class="dock-pref-row">
+        <span class="dock-pref-label">渲染画质</span>
+        <div class="quality-segment" role="group" aria-label="渲染画质">
+          <button type="button" class="quality-seg-btn" data-quality="low">流畅</button>
+          <button type="button" class="quality-seg-btn" data-quality="medium">标准</button>
+          <button type="button" class="quality-seg-btn" data-quality="high">精细</button>
         </div>
-
-        <button id="btn-year" class="tool-btn">年度总结</button>
-        <button id="btn-garage" class="tool-btn">自由车库</button>
-        <button id="btn-screen" class="tool-btn" title="屏保模式 (S)">屏保模式</button>
-        <button id="btn-car-style" class="tool-btn car-style-btn" type="button" title="一键切换车模呈现：纯粒子 / 实体车模+粒子 (V)" aria-pressed="false">
-          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          <span id="car-style-label">纯粒子</span>
-        </button>
-
-        <button id="btn-fireworks" class="tool-btn accent-btn" type="button" title="燃放定制文字礼花秀">
-          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-          <span>烟花秀</span>
-        </button>
+        <select id="select-quality" class="sr-only" aria-label="渲染画质">
+          <option value="low">流畅</option>
+          <option value="medium" selected>标准</option>
+          <option value="high">精细</option>
+        </select>
       </div>
 
-      <div class="divider desktop-only" aria-hidden="true"></div>
-
-      <div class="toolbar-row toolbar-secondary">
-        <button id="btn-rotate" class="tool-btn icon-btn" type="button" title="暂停 / 继续自动旋转 (Space)" aria-label="暂停或继续旋转">❚❚</button>
-        <button id="btn-replay" class="tool-btn icon-btn" type="button" title="重播粒子汇聚开场动画 (I)" aria-label="重播开场动画">✦</button>
-
-        <label class="quality-wrap" for="select-quality" title="切换粒子密度与渲染画质">
-          <span class="quality-label">画质</span>
-          <select id="select-quality" aria-label="渲染画质">
-            <option value="low">流畅</option>
-            <option value="medium" selected>标准</option>
-            <option value="high">精细</option>
-          </select>
-        </label>
-
-        <button id="btn-cam" class="tool-btn cam-btn" type="button" title="开启摄像头 AI 手势交互" aria-pressed="false">
-          <span class="cam-dot" aria-hidden="true"></span>
-          <span>手势</span>
+      <div class="dock-pref-actions">
+        <button id="btn-music-next" class="dock-chip" type="button" title="切换下一首星河电子乐 (N)">
+          <span class="chip-icon">♪</span><span>切换曲目</span>
         </button>
-
-        <button id="btn-blessing" class="tool-btn" type="button" title="编辑标题、星河文案与定制烟花文字">文案</button>
-        <button id="btn-reset" class="tool-btn" type="button" title="重置视角 (R)">重置</button>
-        <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)">全屏</button>
-        <button id="btn-music-next" class="tool-btn" type="button" title="切换下一首星河电子乐 (N)">切歌</button>
-        <button id="btn-toolbar-hide" class="tool-btn" type="button" title="收起控制栏 (H)">收起</button>
+        <button id="btn-cam" class="dock-chip cam-btn" type="button" title="开启摄像头 AI 手势交互" aria-pressed="false">
+          <span class="cam-dot" aria-hidden="true"></span><span>AI 手势</span>
+        </button>
+        <button id="btn-full" class="dock-chip" type="button" title="切换全屏 (F)">
+          <span class="chip-icon">⛶</span><span>全屏</span>
+        </button>
       </div>
-    </div>
+    </section>
   </nav>
 
   <!-- Collapsible Bottom-Right AI Hand Gesture HUD -->
