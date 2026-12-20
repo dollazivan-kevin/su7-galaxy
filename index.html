@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2026 小米汽车年度用车总结</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-DOIeTKW4.js"></script>
+  <script type="module" crossorigin src="./assets/index-fXOeD8eW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-D-uGqo1z.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-CvjU-9_M.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-R5tI9U80.css">
 </head>
 <body data-view="garage">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -251,7 +251,7 @@
       </div>
     </section>
 
-    <!-- Tab 3 (Garage) / System Prefs (Setup & Story Popover): 渲染画质与偏好 -->
+    <!-- Tab 3 (Garage) / System Prefs (Setup & Story Popover): 渲染画质、配乐与偏好 -->
     <section class="dock-pane dock-pane-prefs" data-pane="prefs">
       <div class="dock-pref-row">
         <span class="dock-pref-label">渲染画质</span>
@@ -267,9 +267,18 @@
         </select>
       </div>
 
+      <div class="dock-pref-row">
+        <span class="dock-pref-label">背景音乐</span>
+        <div class="quality-segment track-segment" role="group" aria-label="切换背景音乐风格">
+          <button type="button" class="track-seg-btn active" data-track="0" aria-pressed="true">柔和</button>
+          <button type="button" class="track-seg-btn" data-track="1" aria-pressed="false">运动</button>
+          <button type="button" class="track-seg-btn" data-track="2" aria-pressed="false">巡航</button>
+        </div>
+      </div>
+
       <div class="dock-pref-actions">
-        <button id="btn-music-next" class="dock-chip" type="button" title="切换下一首星河电子乐 (N)">
-          <span class="chip-icon">♪</span><span>切换曲目</span>
+        <button id="btn-music-next" class="dock-chip" type="button" title="切换下一首背景音乐 (N)">
+          <span class="chip-icon">♪</span><span>切歌</span>
         </button>
         <button id="btn-cam" class="dock-chip cam-btn" type="button" title="开启摄像头 AI 手势交互" aria-pressed="false">
           <span class="cam-dot" aria-hidden="true"></span><span>AI 手势</span>
