@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2026 小米汽车年度用车总结</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-fXOeD8eW.js"></script>
+  <script type="module" crossorigin src="./assets/index-CGYXf-sh.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-D-uGqo1z.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-R5tI9U80.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-DI0Ajq8-.css">
 </head>
 <body data-view="garage">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -46,24 +46,44 @@
 
   <section id="garage-head">
     <h1 id="greeting" class="greeting" contenteditable="false" spellcheck="false" title="点击编辑标题">Xiaomi SU7</h1>
+    <div id="garage-spec" class="garage-spec" aria-hidden="true">
+      <span id="garage-spec-paint">哑光白 · 卡钳黄</span><i></i>
+      <span id="garage-spec-accel">2.78s 零百</span><i></i>
+      <span id="garage-spec-power">673 PS</span><i></i>
+      <span id="garage-spec-drive">AWD</span>
+    </div>
   </section>
   <main id="year">
     <section id="setup" aria-label="创建年度用车总结">
-      <h1 id="year-title" aria-label="2026 小米汽车年度用车总结"><b>2026</b><span>年度用车总结</span></h1>
+      <h1 id="year-title" aria-label="2026 小米汽车年度用车总结">
+        <em class="year-kicker"><i></i>ANNUAL TELEMETRY // 2026</em>
+        <b>2026</b>
+        <span>年度用车总结</span>
+      </h1>
       <div class="car-caption"><strong id="model-caption"></strong><i></i><span id="color-caption"></span></div>
-      <div class="hint"><svg width="26" height="16" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 12.8C5.4 12.4 1 10.5 1 8c0-2.7 5.7-5 13-5s13 2.3 13 5c0 2.1-3.4 4-8 4.7M8.8 9.6l3.5 3.2L8 15.5"/></svg>拖动旋转 <span>·</span> 双击重播</div>
+      <div id="setup-specs" class="setup-specs" aria-hidden="true">
+        <div class="spec-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg><div><b id="spec-accel">2.78s</b><small>0-100 km/h</small></div></div>
+        <div class="spec-item"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 9 9M12 3a9 9 0 0 0-9 9m9 0 4.5-4.5M5 17h14"/></svg><div><b id="spec-speed">265 km/h</b><small>极速</small></div></div>
+        <div class="spec-item"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><div><b id="spec-power">673 PS</b><small>最大马力</small></div></div>
+        <div class="spec-item"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6h7M8.5 18h7M12 6v12"/></svg><div><b id="spec-drive">AWD</b><small>驱动形式</small></div></div>
+      </div>
+      <div class="hint"><svg width="24" height="14" viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M11 12.8C5.4 12.4 1 10.5 1 8c0-2.7 5.7-5 13-5s13 2.3 13 5c0 2.1-3.4 4-8 4.7M8.8 9.6l3.5 3.2L8 15.5"/></svg>拖动旋转 <span>·</span> 双击重播</div>
       <form id="profile" class="glass-sheet" novalidate autocomplete="off">
+        <div class="dossier-kicker"><span>DRIVER DOSSIER</span><span class="step-count"><b id="step-number">01</b><i>/</i>03</span></div>
         <div class="step-head">
           <h2 id="step-heading">选择你的座驾</h2>
-          <div class="step-count"><b id="step-number">01</b><i>/</i>03</div>
         </div>
-        <div class="steps" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="steps" role="tablist" aria-label="填写进度">
+          <span class="step-pill passed" data-step-nav="1"><i>01</i>座驾</span>
+          <span class="step-pill" data-step-nav="2"><i>02</i>轨迹</span>
+          <span class="step-pill" data-step-nav="3"><i>03</i>名场面</span>
+        </div>
         <section class="step" data-step="1">
-          <div class="section-title">车型</div>
+          <div class="section-title">车型<em>MODEL</em></div>
           <div class="options model-list" id="model-list" role="group" aria-label="车型"></div>
           <div class="section-title">车漆<span id="paint-name"></span></div>
           <div id="paints" role="group" aria-label="车漆颜色"></div>
-          <div class="section-title">身份</div>
+          <div class="section-title">身份<em>IDENTITY</em></div>
           <div class="options identity" role="group" aria-label="身份">
             <button type="button" data-dream="false"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m11.5 11.5 9 9m-3-3 3-3M15 15l2-2"/></svg>已提车车主</button>
             <button type="button" data-dream="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.95 6.25L22 9.2l-5.1 5 .96 7L12 18l-6 3.2 1.1-7L2 9.2l7-.95z"/></svg>准车主 · 梦中情车</button>
@@ -79,7 +99,11 @@
           </div>
           <div class="mileage-row"><label id="km-label" for="km">2026 总里程</label><div><input id="km" name="km" required inputmode="numeric" type="number" min="0" max="300000" /> km</div></div>
           <input id="mileage" type="range" min="0" max="60000" step="10" aria-label="调整里程" />
-          <div class="stats-preview"><span>绕地球 <b id="earth"></b> 圈</span><span>318 <b id="trips"></b> 趟</span><span>预计省 <b id="saved"></b></span></div>
+          <div class="stats-preview">
+            <div><b id="earth"></b><small>绕地球 · 圈</small></div>
+            <div><b id="trips"></b><small>川藏 318 · 趟</small></div>
+            <div><b id="saved"></b><small>预计省油费</small></div>
+          </div>
           <div class="estimate">川藏南线按 2,142 km/趟，油电成本按 0.60 与 0.09 元/km 估算</div>
         </section>
         <section class="step" data-step="3" hidden>
