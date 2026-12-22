@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>2026 小米汽车年度用车总结</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23070b14'/><path d='M32 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z' fill='%23f5c518'/></svg>" />
-  <script type="module" crossorigin src="./assets/index-CNxJVj5b.js"></script>
+  <script type="module" crossorigin src="./assets/index-BYV8qIrn.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/three-DjeKq3ni.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-1KjthHNV.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-E-mZr1NN.css">
 </head>
 <body data-view="garage">
   <div class="bg-atmosphere" aria-hidden="true"></div>
@@ -135,6 +135,100 @@
           <button id="to-garage">自由车库</button>
           <button id="share" hidden>复制分享链接</button>
         </div>
+      </div>
+
+      <!-- Act 4 Redesigned: Two-Phase MVP Settlement Showcase -->
+      <div id="mvp-stage" hidden aria-live="polite">
+        <div class="mvp-bars" aria-hidden="true"><i></i><i></i></div>
+        <div id="mvp-intro" aria-hidden="true">
+          <div class="mvp-intro-slash"></div>
+          <div class="mvp-intro-ring"></div>
+          <div class="mvp-intro-kicker"><i></i><span id="mvp-intro-sub">2026 ANNUAL MVP</span><i></i></div>
+          <div id="mvp-intro-rank" class="mvp-intro-rank">S+</div>
+          <div id="mvp-intro-title" class="mvp-intro-title"></div>
+          <div id="mvp-intro-owner" class="mvp-intro-owner"></div>
+        </div>
+
+        <div id="mvp-car-plaque">
+          <div class="mvp-plaque-bar" aria-hidden="true"></div>
+          <div class="mvp-plaque-meta">
+            <div class="mvp-plaque-top">
+              <strong id="mvp-car-name"></strong>
+              <span id="mvp-car-plate" class="mvp-plate-chip" hidden></span>
+            </div>
+            <div class="mvp-plaque-sub">
+              <span id="mvp-car-paint"></span>
+              <i></i>
+              <span id="mvp-car-hint">拖动 360° 自由赏车</span>
+            </div>
+          </div>
+        </div>
+
+        <aside id="mvp-board" aria-label="2026 年度 MVP 结算战绩">
+          <div class="mvp-block mvp-head" data-mvp-step="1">
+            <div class="mvp-head-left">
+              <div id="mvp-kicker" class="mvp-kicker"></div>
+              <h2 id="mvp-title" class="mvp-title"></h2>
+              <div id="mvp-sub" class="mvp-sub"></div>
+            </div>
+            <div class="mvp-crest" aria-label="年度综合评级">
+              <span class="mvp-crest-label">MVP</span>
+              <b id="mvp-rank">S</b>
+            </div>
+          </div>
+
+          <div class="mvp-block mvp-meter" data-mvp-step="2">
+            <div class="mvp-meter-track"><i id="mvp-meter-fill"></i></div>
+            <div class="mvp-meter-labels">
+              <span id="mvp-meter-caption">年度驾驶评级</span>
+              <b id="mvp-meter-val"></b>
+            </div>
+          </div>
+
+          <div class="mvp-block mvp-hero-stat" data-mvp-step="3">
+            <div class="mvp-hero-stat-head">
+              <span id="mvp-km-label">年度里程</span>
+              <div class="mvp-hero-subtags">
+                <span id="mvp-earth-tag"></span>
+                <span id="mvp-trips-tag"></span>
+              </div>
+            </div>
+            <div class="mvp-hero-stat-num">
+              <b id="mvp-km-val">0</b><em>km</em>
+            </div>
+          </div>
+
+          <div class="mvp-stat-grid">
+            <div class="mvp-block mvp-stat-tile" data-mvp-step="4">
+              <span class="mvp-tile-label">预计省油费</span>
+              <b id="mvp-saved-val" class="mvp-tile-val">¥0</b>
+              <small>按油电差价估算</small>
+            </div>
+            <div class="mvp-block mvp-stat-tile" data-mvp-step="5">
+              <span id="mvp-days-label" class="mvp-tile-label">相伴时光</span>
+              <b id="mvp-days-val" class="mvp-tile-val">0 天</b>
+              <small id="mvp-days-sub"></small>
+            </div>
+          </div>
+
+          <div id="mvp-extras" class="mvp-block mvp-extras" data-mvp-step="6">
+            <div id="mvp-badges" class="mvp-badges"></div>
+            <div id="mvp-wish-box" class="mvp-wish-box">
+              <em>2027 心愿</em>
+              <p id="mvp-wish-text"></p>
+            </div>
+          </div>
+
+          <div class="mvp-block mvp-footer" data-mvp-step="7">
+            <button id="mvp-primary" class="primary" type="button">定格生成我的 2026 海报</button>
+            <div class="mvp-util-row">
+              <button id="mvp-replay" type="button" title="重播 MVP 结算入场动画">↺ 重播入场</button>
+              <button id="mvp-edit" type="button">✎ 重新编辑</button>
+              <button id="mvp-share" type="button">↗ 复制链接</button>
+              <button id="mvp-garage" type="button">⌂ 自由车库</button>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
